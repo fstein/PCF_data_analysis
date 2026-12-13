@@ -78,7 +78,7 @@ The digested peptide mixture is subsequently labelled with isobaric Tandem Mass 
 | :---- |
 | Figure 4: Different Tandem Mass Tag (TMT) formulas for TMT6plex / TMT11plex and TMT18plex technology. |
 
-Both reagents carry an N‑hydroxysuccinimide (NHS) ester group that reacts spontaneously with primary amines—namely the peptide N‑terminus and ε‑amines of lysine side chains—forming a stable amide bond.
+Both reagents carry an N‑hydroxysuccinimide (NHS) ester group that reacts spontaneously with primary amines-namely the peptide N‑terminus and ε‑amines of lysine side chains-forming a stable amide bond.
 
 Each tag can be understood as three conceptual parts:
 
@@ -88,7 +88,7 @@ Each tag can be understood as three conceptual parts:
 
 Heavy isotopes (¹³C, ¹⁵N) are distributed across reporter and balancer in a mirror‑symmetric fashion (dashed line in Figure 4) so that every tag has the same total mass even though each reporter mass is unique. This design ensures that peptides from different samples co‑elute and appear as a single peak in the first MS scan, yet remain distinguishable once the tag is fragmented.
 
-A separate tag is assigned to every biological sample; unused channels can be filled with a pooled internal reference or left empty for future expansion. After labelling the reaction is quenched and the individual samples are combined into a single tube (Figure 5) so that all subsequent processing and MS acquisition steps affect every sample identically—a built‑in normalisation that boosts quantitative precision.
+A separate tag is assigned to every biological sample; unused channels can be filled with a pooled internal reference or left empty for future expansion. After labelling the reaction is quenched and the individual samples are combined into a single tube (Figure 5) so that all subsequent processing and MS acquisition steps affect every sample identically-a built‑in normalisation that boosts quantitative precision.
 
 | <img src="images/mixed_peptides.png" width="50%"> |
 | :---- |
@@ -152,13 +152,13 @@ The instrument software continuously evaluates the MS1 spectrum and selects prec
 The MS2 has two distinct regions:
 
 - **Peptide backbone fragments (high‑mass side)**: encode the amino‑acid sequence. Database search engines match these ions against an in silico tryptic digest of the reference proteome, assigning a peptide identity with statistical confidence.
-- **Reporter ions (low‑mass side)**: These provide the readout of relative peptide abundance across all multiplexed samples. When a single, labile bond is cleaved (see dashed line in Figure 4), a reporter group is released that appears in a defined low-mass region of the MS2 spectrum—specifically, for **TMT 6-plex and 11-plex**, the reporter ions appear in the **126–131 Da mass range**. (For TMTpro 18‑plex, these reporter ions span **126–134 Da**.) Each isobaric tag produces a reporter ion of a unique mass (with small spacings due to isotopic labeling), allowing simultaneous quantification of all samples. By measuring the intensity (area) of each reporter ion peak in this region, the instrument reports the abundance of the peptide in each sample.
+- **Reporter ions (low‑mass side)**: These provide the readout of relative peptide abundance across all multiplexed samples. When a single, labile bond is cleaved (see dashed line in Figure 4), a reporter group is released that appears in a defined low-mass region of the MS2 spectrum-specifically, for **TMT 6-plex and 11-plex**, the reporter ions appear in the **126–131 Da mass range**. (For TMTpro 18‑plex, these reporter ions span **126–134 Da**.) Each isobaric tag produces a reporter ion of a unique mass (with small spacings due to isotopic labeling), allowing simultaneous quantification of all samples. By measuring the intensity (area) of each reporter ion peak in this region, the instrument reports the abundance of the peptide in each sample.
 
 ---
 
 ## Building protein‑level quantities
 
-A single protein typically yields many tryptic peptides, and the same peptide can be fragmented and quantified multiple times as it elutes (i.e., across multiple MS2 scans spanning its chromatographic peak). To move from peptide‑ to protein‑level quantities, reporter intensities from peptide‑spectrum matches (PSMs) assigned to the same protein (or protein group) are aggregated—most commonly by summing, but sometimes by taking the median or a variance‑stabilised summary. The resulting protein × sample matrix is the input for downstream analysis: quality control, normalization, statistical testing, and gene ontology enrichment.
+A single protein typically yields many tryptic peptides, and the same peptide can be fragmented and quantified multiple times as it elutes (i.e., across multiple MS2 scans spanning its chromatographic peak). To move from peptide‑ to protein‑level quantities, reporter intensities from peptide‑spectrum matches (PSMs) assigned to the same protein (or protein group) are aggregated-most commonly by summing, but sometimes by taking the median or a variance‑stabilised summary. The resulting protein × sample matrix is the input for downstream analysis: quality control, normalization, statistical testing, and gene ontology enrichment.
 
 ---
 
@@ -166,7 +166,7 @@ A single protein typically yields many tryptic peptides, and the same peptide ca
 
 An attractive feature of TMT is its low proportion of missing values.
 
-- **Why missing values are low**: in a TMT multiplex, precursors are selected for MS2 fragmentation based on the **cumulative MS1 signal across all channels**. This means it can be sufficient if a peptide is abundant in just one (or a few) samples to cross the fragmentation threshold and be identified from the peptide-backbone region of the MS2 spectrum. Once identified, reporter‑ion intensities are quantified for **every** channel because the software knows exactly where to expect those reporter masses—even if the peptide was absent from a given biological sample.
+- **Why missing values are low**: in a TMT multiplex, precursors are selected for MS2 fragmentation based on the **cumulative MS1 signal across all channels**. This means it can be sufficient if a peptide is abundant in just one (or a few) samples to cross the fragmentation threshold and be identified from the peptide-backbone region of the MS2 spectrum. Once identified, reporter‑ion intensities are quantified for **every** channel because the software knows exactly where to expect those reporter masses-even if the peptide was absent from a given biological sample.
 - **What "missing" looks like in practice**: truly absent peptides usually show **low background** reporter signal rather than empty values, which often means no imputation is required downstream.
 
 In the cartoon chromatogram of Figure 11 the peptide is missing in the blue replicates, yet its co‑eluting versions in the orange and purple samples still trigger fragmentation.
@@ -175,7 +175,7 @@ In the cartoon chromatogram of Figure 11 the peptide is missing in the blue repl
 | :---- |
 | Figure 11: Chromatogram with missing blue peptides |
 
-The corresponding MS1 peak in Figure 12 is smaller—because the blue contribution is absent—but still surpasses the selection threshold.
+The corresponding MS1 peak in Figure 12 is smaller-because the blue contribution is absent-but still surpasses the selection threshold.
 
 | <img src="images/MS1_spectrum_missing_blue.png" width="60%"> |
 | :---- |
@@ -209,7 +209,7 @@ Interpreting very small expression changes (<1.2‑fold) therefore requires part
 
 Since all channels are mixed before the LC‑MS run, any variability introduced after labelling affects every sample equally and therefore cancels out in the final ratios. The two practical issues the analyst still needs to watch are **precursor dominance** and **channel misuse**.
 
-### Precursor dominance — keep protein loads similar
+### Precursor dominance - keep protein loads similar
 
 Equally critical is the **protein load balance across channels**.
 
@@ -219,7 +219,7 @@ Equally critical is the **protein load balance across channels**.
 - **Downstream consequence**: peptides present only in the dominant channel can still produce faint reporter traces in other channels (background/interference), so comparisons between two low‑load channels can become **"noise vs noise"** and yield false positives.
 - **Practical recommendation**: normalize protein concentration or protein input for enrichment-type experiments to aim for an approximately **1:1 ratio across channels** before labeling/mixing.
 
-### Channel misuse — avoid unrelated samples in the same plex
+### Channel misuse - avoid unrelated samples in the same plex
 
 Occasionally researchers are tempted to "fill" unused channels with leftover material from a different project.
 

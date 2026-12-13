@@ -75,7 +75,7 @@ In **data‑independent acquisition**, the instrument then cycles through a set 
 
 This is the core trade‑off of DIA:
 
-- **Pro**: every cycle measures the same m/z windows, so peptides are sampled more consistently across runs. Fragment ion information is also systematically collected across the retention time—alongside precursor ion data—enabling more comprehensive and consistent quantification of peptides.
+- **Pro**: every cycle measures the same m/z windows, so peptides are sampled more consistently across runs. Fragment ion information is also systematically collected across the retention time-alongside precursor ion data-enabling more comprehensive and consistent quantification of peptides.
 - **Con**: MS2 spectra are more complex, so peptide identification/quantification relies on computational deconvolution and scoring.
 
 ## How DIA turns complex MS2 data into peptide quantities

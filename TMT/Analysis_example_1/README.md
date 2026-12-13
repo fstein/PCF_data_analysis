@@ -87,7 +87,7 @@ Figure 1 shows how many proteins remain after filtering (e.g. `Razor.Peptides >=
 
 | <img src="data_analysis_results_V1/Identification_CountOverview_V1.png" width="70%"> |
 | :---- |
-| Figure 1: `Identification_CountOverview_V1.pdf` — number of quantified proteins per sample. |
+| Figure 1: `Identification_CountOverview_V1.pdf` - number of quantified proteins per sample. |
 
 **How to read Figure 1**
 
@@ -102,7 +102,7 @@ Figure 2 summarizes which proteins are present and shared across samples.
 
 | <img src="data_analysis_results_V1/Identification_UpSet_plot_V1.png" width="80%"> |
 | :---- |
-| Figure 2: `Identification_UpSet_plot_V1.pdf` — UpSet plot showing intersections across samples. |
+| Figure 2: `Identification_UpSet_plot_V1.pdf` - UpSet plot showing intersections across samples. |
 
 **How to read Figure 2**
 
@@ -110,7 +110,7 @@ Figure 2 summarizes which proteins are present and shared across samples.
 - A vertical set of filled circles indicates in which subset of samples this combination of proteins was identified.
 - The bar above that combination shows the number of proteins present exactly in that combination.
 
-In this example, all **8149 proteins** have quantitative values for all 9 samples. This is totally expected for a TMT experiment, where multiplexing enables highly complete datasets across all channels. The UpSet plot is therefore mainly for completeness here — its real diagnostic value comes when analyzing LFQ datasets, where missing values and incomplete overlaps between samples are common.
+In this example, all **8149 proteins** have quantitative values for all 9 samples. This is totally expected for a TMT experiment, where multiplexing enables highly complete datasets across all channels. The UpSet plot is therefore mainly for completeness here - its real diagnostic value comes when analyzing LFQ datasets, where missing values and incomplete overlaps between samples are common.
 
 The underlying presence/absence matrix used for the UpSet plot (and the missingness heatmap below) is saved as:
 
@@ -122,7 +122,7 @@ If identifications differ between samples, the analysis also provides a heatmap 
 
 | <img src="data_analysis_results_V1/Identification_MissingValueOverview_V1.png" width="65%"> |
 | :---- |
-| Figure 3: `Identification_MissingValueOverview_V1.pdf` — heatmap showing missing value patterns across samples. |
+| Figure 3: `Identification_MissingValueOverview_V1.pdf` - heatmap showing missing value patterns across samples. |
 
 **How to read Figure 3**
 
@@ -154,7 +154,7 @@ To reduce such confounding, the script applies `removeBatchEffect()` (limma) usi
 
 ### Variance‑stabilising normalization (VSN)
 
-Reporter intensities span orders of magnitude. Variance stabilising normalization (VSN) is applied to the batch-corrected intensity values (after batch effect removal). *(Side note for advanced users: the standard VSN workflow includes a log2-like transformation internally, so the input should be on the original intensity scale—not already log2-transformed.)* This procedure rescales the data so that variance is less dependent on signal size and sample distributions become comparable.
+Reporter intensities span orders of magnitude. Variance stabilising normalization (VSN) is applied to the batch-corrected intensity values (after batch effect removal). *(Side note for advanced users: the standard VSN workflow includes a log2-like transformation internally, so the input should be on the original intensity scale-not already log2-transformed.)* This procedure rescales the data so that variance is less dependent on signal size and sample distributions become comparable.
 
 ### Imputation
 
@@ -176,7 +176,7 @@ Figure 4 summarizes distributions across samples and processing steps.
 
 | <img src="data_analysis_results_V1/Normalization_overview_V1.png" width="100%"> |
 | :---- |
-| Figure 4: `Normalization_overview_V1.pdf` — distributions across transformation steps. |
+| Figure 4: `Normalization_overview_V1.pdf` - distributions across transformation steps. |
 
 **How to read Figure 4**
 
@@ -200,7 +200,7 @@ Figure 5 shows the distribution of control ratios.
 
 | <img src="data_analysis_results_V1/Normalization_overview_ratios_V1.png" width="65%"> |
 | :---- |
-| Figure 5: `Normalization_overview_ratios_V1.pdf` — distributions of control ratios. |
+| Figure 5: `Normalization_overview_ratios_V1.pdf` - distributions of control ratios. |
 
 **How to read Figure 5**
 
@@ -213,7 +213,7 @@ For intuition, it is helpful to look at one protein across all transformation st
 
 | <img src="data_analysis_results_V1/SGPL1_protein_plot_V1.png" width="50%"> |
 | :---- |
-| Figure 6: `all_proteins_V1.pdf` — per-protein overview across transformation steps (example shown for SGPL1). |
+| Figure 6: `all_proteins_V1.pdf` - per-protein overview across transformation steps (example shown for SGPL1). |
 
 In a full report, you may receive an “all proteins” overview (e.g. `all_proteins_V1.pdf`) that shows the same multi‑panel view for all proteins in the data set after filtering. Here we highlight **SGPL1** because it is the gene targeted in the knock‑out conditions (`single_ko` and `double_ko`).
 
@@ -244,7 +244,7 @@ A principal component analysis (PCA) summarizes sample similarity by reducing a 
 
 | <img src="data_analysis_results_V1/PCA_analysis_V1.png" width="100%"> |
 | :---- |
-| Figure 7: `PCA_analysis_V1.pdf` — PCA at each transformation step. |
+| Figure 7: `PCA_analysis_V1.pdf` - PCA at each transformation step. |
 
 **How to read Figure 7**
 
@@ -266,7 +266,7 @@ The coefficient of variation (CV) summarizes reproducibility across replicates.
 
 | <img src="data_analysis_results_V1/CV_overview_V1.png" width="100%"> |
 | :---- |
-| Figure 8: `CV_overview_V1.pdf` — CV distributions per condition and processing step. |
+| Figure 8: `CV_overview_V1.pdf` - CV distributions per condition and processing step. |
 
 **How to read Figure 8**
 
@@ -300,7 +300,7 @@ The main result table is:
 
 | <img src="data_analysis_results_V1/Volcano_plot_V1.png" width="100%"> |
 | :---- |
-| Figure 9: `Volcano_plot_V1.pdf` — log2 fold-change vs significance. |
+| Figure 9: `Volcano_plot_V1.pdf` - log2 fold-change vs significance. |
 
 **How to read Figure 9**
 
@@ -314,7 +314,7 @@ The main result table is:
     - **candidate**: FDR ≤ 0.2 (less stringent)
 - Only a subset of proteins is labeled to avoid over-plotting; typically the most significant and/or biologically relevant points are annotated.
 
-**Practical note**: thresholds are a useful guide for prioritization, but don’t be a slave to them — proteins just above a cutoff (or non-significant proteins with strong prior biological evidence) can still be meaningful and worth follow-up. Conversely, if you get *very many* hits, it can be sensible to use **more stringent cutoffs** (e.g. lower FDR and/or higher fold-change) to focus on the strongest effects.
+**Practical note**: thresholds are a useful guide for prioritization, but don’t be a slave to them - proteins just above a cutoff (or non-significant proteins with strong prior biological evidence) can still be meaningful and worth follow-up. Conversely, if you get *very many* hits, it can be sensible to use **more stringent cutoffs** (e.g. lower FDR and/or higher fold-change) to focus on the strongest effects.
 
 ### Fold-change correlation plot
 
@@ -322,11 +322,11 @@ A ratio-of-ratios comparison can be easier to interpret as a correlation of two 
 
 | <img src="data_analysis_results_V1/Fold_change_correlation_V1.png" width="55%"> |
 | :---- |
-| Figure 10: `Fold_change_correlation_V1.pdf` — correlation of fold-changes from two contrasts (hit annotation is based on the limma analysis for the corresponding ratio-of-ratios contrast). |
+| Figure 10: `Fold_change_correlation_V1.pdf` - correlation of fold-changes from two contrasts (hit annotation is based on the limma analysis for the corresponding ratio-of-ratios contrast). |
 
 | <img src="data_analysis_results_V1/Fold_change_correlation_alt_hit_class_V1.png" width="55%"> |
 | :---- |
-| Figure 11: `Fold_change_correlation_alt_hit_class_V1.pdf` — same plot, but points are colored by the *combined hit class across the two underlying contrasts* (x-axis contrast vs y-axis contrast), e.g. `hit x - hit y` = significant in both contrasts. |
+| Figure 11: `Fold_change_correlation_alt_hit_class_V1.pdf` - same plot, but points are colored by the *combined hit class across the two underlying contrasts* (x-axis contrast vs y-axis contrast), e.g. `hit x - hit y` = significant in both contrasts. |
 
 **How to read Figures 10–11**
 
@@ -346,7 +346,7 @@ A ratio-of-ratios comparison can be easier to interpret as a correlation of two 
 
 | <img src="data_analysis_results_V1/MA_plot_V1.png" width="100%"> |
 | :---- |
-| Figure 12: `MA_plot_V1.pdf` — fold-change vs average abundance. |
+| Figure 12: `MA_plot_V1.pdf` - fold-change vs average abundance. |
 
 **How to read Figure 12**
 
@@ -363,7 +363,7 @@ In this MA plot, the “average abundance” is based on the **average TMT-deriv
 
 | <img src="data_analysis_results_V1/MA_Total.Intensity_plot_V1.png" width="100%"> |
 | :---- |
-| Figure 13: `MA_Total.Intensity_plot_V1.pdf` — fold-change vs `Total.Intensity` (MS1-based protein abundance proxy). |
+| Figure 13: `MA_Total.Intensity_plot_V1.pdf` - fold-change vs `Total.Intensity` (MS1-based protein abundance proxy). |
 
 **How Figure 13 differs from Figure 12**
 
@@ -378,7 +378,7 @@ MA plots are also a useful way to check for **mean–variance dependency**: in s
 
 | <img src="data_analysis_results_V1/t_vs_fdr_limma_vs_fdrtool_V1.png" width="80%"> |
 | :---- |
-| Figure 14: `t_vs_fdr_limma_vs_fdrtool_V1.pdf` — relationship between t-statistics and estimated FDR. |
+| Figure 14: `t_vs_fdr_limma_vs_fdrtool_V1.pdf` - relationship between t-statistics and estimated FDR. |
 
 **How to read Figure 14 (t-value → FDR)**
 
@@ -398,7 +398,7 @@ This plot shows how two approaches translate the **limma t-statistic** into an e
 
 | <img src="data_analysis_results_V1/p-value_histogram_limma_vs_fdrtool_V1.png" width="80%"> |
 | :---- |
-| Figure 15: `p-value_histogram_limma_vs_fdrtool_V1.pdf` — p-value distributions. |
+| Figure 15: `p-value_histogram_limma_vs_fdrtool_V1.pdf` - p-value distributions. |
 
 **How to read Figure 15 (p-value histogram)**
 
@@ -424,7 +424,7 @@ Heatmaps and clustering help move from “which proteins significantly changed?�
 
 | <img src="data_analysis_results_V1/Heatmap_hits_161_proteins_V1.png" width="50%"> |
 | :---- |
-| Figure 16: `Heatmap_hits_161_proteins_V1.pdf` — heatmap of hit/candidate proteins (median ctrl.ratio per condition). |
+| Figure 16: `Heatmap_hits_161_proteins_V1.pdf` - heatmap of hit/candidate proteins (median ctrl.ratio per condition). |
 
 **How to read Figure 16**
 
@@ -440,7 +440,7 @@ Heatmaps and clustering help move from “which proteins significantly changed?�
 
 | <img src="data_analysis_results_V1/Clustering_Silhouette_plot_161_proteins_V1.png" width="50%"> |
 | :---- |
-| Figure 17: `Clustering_Silhouette_plot_161_proteins_V1.pdf` — silhouette analysis for selecting cluster number. |
+| Figure 17: `Clustering_Silhouette_plot_161_proteins_V1.pdf` - silhouette analysis for selecting cluster number. |
 
 **How to read Figure 17**
 
@@ -459,7 +459,7 @@ The interpretation of clustering results depends a lot on human judgment. These 
 
 | <img src="data_analysis_results_V1/PCA_clustering_data_6_cluster_161_proteins_V1.png" width="80%"> |
 | :---- |
-| Figure 18: `PCA_clustering_data_6_cluster_161_proteins_V1.pdf` — PCA of clustered proteins, colored by cluster. |
+| Figure 18: `PCA_clustering_data_6_cluster_161_proteins_V1.pdf` - PCA of clustered proteins, colored by cluster. |
 
 Figure 18 displays a principal component analysis (PCA) of proteins, using their `ctrl.ratio` profiles across conditions. Each point represents one protein, which enables you to visually assess how proteins with similar abundance patterns cluster in a lower-dimensional space. Key points:
 
@@ -468,7 +468,7 @@ Figure 18 displays a principal component analysis (PCA) of proteins, using their
 
 | <img src="data_analysis_results_V1/Clustering_heatmap_hits_kmeans_6_cluster_161_proteins_V1.png" width="50%"> |
 | :---- |
-| Figure 19: `Clustering_heatmap_hits_kmeans_6_cluster_161_proteins_V1.pdf` — k-means clustered heatmap. |
+| Figure 19: `Clustering_heatmap_hits_kmeans_6_cluster_161_proteins_V1.pdf` - k-means clustered heatmap. |
 
 Figure 19 shows the clustered heatmap for the **k-means** solution. A complementary heatmap using **hierarchical clustering** is also provided as:
 
@@ -476,14 +476,14 @@ Figure 19 shows the clustered heatmap for the **k-means** solution. A complement
 
 | <img src="data_analysis_results_V1/Clustering_Correlation_hclust_vs_kmeans_161_proteins_V1.png" width="50%"> |
 | :---- |
-| Figure 20: `Clustering_Correlation_hclust_vs_kmeans_161_proteins_V1.pdf` — how k-means clusters map onto hierarchical clusters. |
+| Figure 20: `Clustering_Correlation_hclust_vs_kmeans_161_proteins_V1.pdf` - how k-means clusters map onto hierarchical clusters. |
 
 **How to interpret Figures 18–21 (clustered patterns)**
 
 - **Clustering input**: clustering is performed on the matrix of **median `ctrl.ratio` values per condition** (the same values visualized in Figure 16).
 - **k-means clustering**: proteins are assigned to \(k=6\) clusters based on similarity of their condition profiles.
 - **Hierarchical clustering for ordering**: heatmaps often use hierarchical clustering (e.g. Ward.D2 linkage) to **order** rows/columns so similar patterns appear next to each other. This ordering helps visualization and does not change the underlying protein quantification.
-- **Figure 18 (cluster PCA)**: shows how proteins (or cluster centroids) separate in a low-dimensional view when colored by cluster—clusters that are far apart represent distinct regulation patterns.
+- **Figure 18 (cluster PCA)**: shows how proteins (or cluster centroids) separate in a low-dimensional view when colored by cluster-clusters that are far apart represent distinct regulation patterns.
 - **Figure 20 (cluster mapping)**: shows how many proteins from each k-means cluster end up in which hierarchical cluster(s). Strong diagonal structure means the two methods agree; off-diagonal structure highlights differences.
 - **Figure 21 (trend lines)**: each line summarizes the **cluster-average** behavior across conditions, making it easy to compare patterns between clusters.
 
@@ -491,7 +491,7 @@ Figure 19 shows the clustered heatmap for the **k-means** solution. A complement
 
 | <img src="data_analysis_results_V1/Clustering_line_plot_kmeans_6_cluster_161_proteins_V1.png" width="80%"> |
 | :---- |
-| Figure 21: `Clustering_line_plot_kmeans_6_cluster_161_proteins_V1.pdf` — cluster-average trends across conditions (k-means). |
+| Figure 21: `Clustering_line_plot_kmeans_6_cluster_161_proteins_V1.pdf` - cluster-average trends across conditions (k-means). |
 
 Trend line plots are particularly useful for **longitudinal designs** (e.g. time series) where you expect smooth trajectories. In this example (3 conditions), they still provide a compact summary of each cluster’s pattern:
 
@@ -501,8 +501,8 @@ Trend line plots are particularly useful for **longitudinal designs** (e.g. time
 
 Additional clustering outputs in `data_analysis_results_V1/` (optional but helpful):
 
-- `Clustering_heatmap_hits_hclust_6_cluster_161_proteins_V1.pdf` (stored as `*.png`) — clustered heatmap using hierarchical clustering.
-- `Clustering_line_plot_hclust_6_cluster_161_proteins_V1.pdf` (stored as `*.png`) — cluster-average trend lines for the hierarchical clustering solution.
+- `Clustering_heatmap_hits_hclust_6_cluster_161_proteins_V1.pdf` (stored as `*.png`) - clustered heatmap using hierarchical clustering.
+- `Clustering_line_plot_hclust_6_cluster_161_proteins_V1.pdf` (stored as `*.png`) - cluster-average trend lines for the hierarchical clustering solution.
 
 ---
 
@@ -530,13 +530,13 @@ GO enrichment is performed at two levels:
 
 | <img src="data_analysis_results_V1/GO_enrichment_DE_MF_dotplot_limma_results_V1.png" width="80%"> |
 | :---- |
-| Figure 22: `GO_enrichment_DE_MF_dotplot_limma_results_V1.pdf` — GO enrichment for differential abundance results. |
+| Figure 22: `GO_enrichment_DE_MF_dotplot_limma_results_V1.pdf` - GO enrichment for differential abundance results. |
 
 ### GO for clustering results (example: MF)
 
 | <img src="data_analysis_results_V1/GO_enrichment_cluster_MF_dotplot_kmeans_clustering_V1.png" width="80%"> |
 | :---- |
-| Figure 23: `GO_enrichment_cluster_MF_dotplot_kmeans_clustering_V1.pdf` — GO enrichment per cluster. |
+| Figure 23: `GO_enrichment_cluster_MF_dotplot_kmeans_clustering_V1.pdf` - GO enrichment per cluster. |
 
 **How to read GO dotplots**
 

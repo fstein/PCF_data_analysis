@@ -67,7 +67,7 @@ When peptides reach the emitter tip they are ionised and fly into the instrument
 | :---- |
 | Figure 5: MS1 scan (survey scan) at retention time x |
 
-In **data‑dependent acquisition (DDA)** the instrument software then selects a limited number of precursor ions—typically the **most intense peaks** in MS1—for fragmentation. Each selected precursor is isolated in a narrow m/z window and fragmented (commonly by Higher energy Collision-induced Dissociation - HCD). The resulting fragment ions are recorded in an **MS2 spectrum** (Figure 6).
+In **data‑dependent acquisition (DDA)** the instrument software then selects a limited number of precursor ions-typically the **most intense peaks** in MS1-for fragmentation. Each selected precursor is isolated in a narrow m/z window and fragmented (commonly by Higher energy Collision-induced Dissociation - HCD). The resulting fragment ions are recorded in an **MS2 spectrum** (Figure 6).
 
 | <img src="images/MS2_spectrum.png" width = 50%> |
 | :---- |
@@ -142,5 +142,5 @@ Because samples are acquired in separate runs, the analyst needs to watch a few 
 
 - **Run order effects / drift**: gradual changes in LC performance or source cleanliness can introduce systematic shifts. Good randomization and QC injections help detect and control this.
 - **Between‑run normalization**: global intensity differences between runs are expected; normalization aims to make samples comparable without removing true biology.
-- **Depth versus completeness trade‑off**: DDA can identify many peptides, but completeness across all samples can be limited—especially for low‑abundance proteins.
+- **Depth versus completeness trade‑off**: DDA can identify many peptides, but completeness across all samples can be limited-especially for low‑abundance proteins.
 
